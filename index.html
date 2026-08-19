@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>POP TETRIS!</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- =========================
+         タイトル画面
+    ========================== -->
+
+    <div id="titleScreen">
+
+        <div class="title-logo">
+            POP<br>TETRIS!
+        </div>
+
+        <div class="title-sub">
+            BLOCK PARTY 🎉
+        </div>
+
+        <button id="titleStart">
+            ▶ START
+        </button>
+
+        <div class="title-help">
+            A / D：移動　S：落下<br>
+            Q：左回転　E / W：右回転<br>
+            SPACE：一気に落とす　C：HOLD
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+         メイン
+    ========================== -->
+
+    <main class="game-container">
+
+        <header>
+
+            <div class="logo">
+                POP TETRIS!
+            </div>
+
+            <div class="subtitle">
+                BLOCK PARTY 🎉
+            </div>
+
+        </header>
+
+
+        <!-- =========================
+             スコア情報
+        ========================== -->
+
+        <section class="info">
+
+            <div class="card">
+                <span>🏆 SCORE</span>
+                <strong id="score">0</strong>
+            </div>
+
+            <div class="card">
+                <span>⭐ LEVEL</span>
+                <strong id="level">1</strong>
+            </div>
+
+            <div class="card">
+                <span>🧹 LINES</span>
+                <strong id="lines">0</strong>
+            </div>
+
+            <div class="card">
+                <span>🔥 COMBO</span>
+                <strong id="combo">0</strong>
+            </div>
+
+            <div class="card">
+                <span>🥇 BEST</span>
+                <strong id="highScore">0</strong>
+            </div>
+
+            <div class="card">
+                <span>⏱️ TIME</span>
+                <strong id="timer">00:00</strong>
+            </div>
+
+            <div class="card">
+                <span>🏆 SPEED BEST</span>
+                <strong id="speedBestScore">0</strong>
+            </div>
+
+            <div class="card">
+                <span>⏱️ BEST TIME</span>
+                <strong id="speedBestTime">--:--</strong>
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             ゲームエリア
+        ========================== -->
+
+        <section class="game-area">
+
+
+            <!-- HOLD -->
+
+            <aside class="hold-box">
+
+                <h2>
+                    HOLD 📦
+                </h2>
+
+                <canvas
+                    id="hold"
+                    width="120"
+                    height="120">
+                </canvas>
+
+                <p>
+                    CキーでHOLD
+                </p>
+
+            </aside>
+
+
+            <!-- ゲーム画面 -->
+
+            <section class="board-wrapper">
+
+                <canvas
+                    id="game"
+                    width="300"
+                    height="600">
+                </canvas>
+
+                <div id="message"></div>
+
+            </section>
+
+
+            <!-- 右側 -->
+
+            <aside class="right-panel">
+
+
+                <!-- NEXT -->
+
+                <div class="next-box">
+
+                    <h2>
+                        NEXT 🎁
+                    </h2>
+
+                    <canvas
+                        id="next"
+                        width="120"
+                        height="120">
+                    </canvas>
+
+                </div>
+
+
+                <!-- ボタン -->
+
+                <button id="startButton">
+                    ▶ START
+                </button>
+
+                <button id="pauseButton">
+                    ⏸ PAUSE
+                </button>
+
+                <button id="restartButton">
+                    🔄 RESTART
+                </button>
+
+
+                <!-- =====================
+                     設定
+                ====================== -->
+
+                <div class="settings">
+
+                    <h2>
+                        ⚙️ SETTINGS
+                    </h2>
+
+
+                    <label>
+                        LEVEL UP
+                    </label>
+
+                    <select id="levelUpSelect">
+
+                        <option value="5">
+                            5ライン
+                        </option>
+
+                        <option value="10">
+                            10ライン
+                        </option>
+
+                        <option value="15">
+                            15ライン
+                        </option>
+
+                        <option value="20">
+                            20ライン
+                        </option>
+
+                        <option value="25">
+                            25ライン
+                        </option>
+
+                        <option value="30">
+                            30ライン
+                        </option>
+
+                    </select>
+
+
+                    <label>
+                        SPEED
+                    </label>
+
+                    <select id="speedSelect">
+
+                        <option value="normal">
+                            NORMAL
+                        </option>
+
+                        <option value="fast">
+                            FAST
+                        </option>
+
+                        <option value="slow">
+                            SLOW
+                        </option>
+
+                    </select>
+
+
+                    <label>
+                        🔊 SOUND
+                    </label>
+
+                    <select id="soundSelect">
+
+                        <option value="on">
+                            ON
+                        </option>
+
+                        <option value="off">
+                            OFF
+                        </option>
+
+                    </select>
+
+                </div>
+
+            </aside>
+
+        </section>
+
+
+        <!-- =========================
+             スマホ操作
+        ========================== -->
+
+        <section class="controls">
+
+            <!-- 左回転 -->
+
+            <button
+                id="rotateLeftButton"
+                class="rotate-button">
+                ↺
+                <small>左回転</small>
+            </button>
+
+
+            <!-- 上 / 右回転 -->
+
+            <button data-key="ArrowUp">
+                🔄
+            </button>
+
+
+            <!-- 右回転 -->
+
+            <button
+                id="rotateRightButton"
+                class="rotate-button">
+                ↻
+                <small>右回転</small>
+            </button>
+
+
+            <!-- 左 -->
+
+            <button data-key="ArrowLeft">
+                ⬅️
+            </button>
+
+
+            <!-- 下 -->
+
+            <button data-key="ArrowDown">
+                ⬇️
+            </button>
+
+
+            <!-- 右 -->
+
+            <button data-key="ArrowRight">
+                ➡️
+            </button>
+
+
+            <!-- HOLD -->
+
+            <button id="holdButton">
+                📦 HOLD
+            </button>
+
+
+            <!-- DROP -->
+
+            <button id="dropButton">
+                ⚡ DROP
+            </button>
+
+        </section>
+
+
+        <!-- =========================
+             キーボード操作
+        ========================== -->
+
+        <section class="keyboard-help">
+
+            <h2>⌨️ KEYBOARD</h2>
+
+            <div class="key-row">
+                <span class="key">Q</span>
+                <span>左回転 ↺</span>
+
+                <span class="key">W</span>
+                <span>右回転 ↻</span>
+            </div>
+
+            <div class="key-row">
+                <span class="key">A</span>
+                <span>左移動</span>
+
+                <span class="key">D</span>
+                <span>右移動</span>
+            </div>
+
+            <div class="key-row">
+                <span class="key">S</span>
+                <span>ソフトドロップ</span>
+
+                <span class="key">C</span>
+                <span>HOLD</span>
+            </div>
+
+            <div class="key-row">
+
+                <span class="key">SPACE</span>
+                <span>ハードドロップ</span>
+
+                <span class="key">P</span>
+                <span>PAUSE</span>
+
+            </div>
+
+            <p>
+                ↑ ↓ ← → も今まで通り使えます
+            </p>
+
+        </section>
+
+
+        <!-- =========================
+             操作説明
+        ========================== -->
+
+        <section class="help">
+
+            <p>
+                ⬅️ ➡️ 移動　
+                ⬆️ 右回転　
+                ↺ 左回転　
+                ⬇️ ソフトドロップ
+            </p>
+
+            <p>
+                SPACE：ハードドロップ　
+                C：HOLD　
+                P：PAUSE
+            </p>
+
+        </section>
+
+
+        <footer>
+            Made with 💖 in VS Code
+        </footer>
+
+    </main>
+
+
+    <script src="game.js"></script>
+
+</body>
+
+</html>

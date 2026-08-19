@@ -1,0 +1,829 @@
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+
+    font-family:
+        "Arial Rounded MT Bold",
+        "Trebuchet MS",
+        sans-serif;
+
+    color: #35104f;
+    text-align: center;
+
+    background:
+        radial-gradient(
+            circle at 15% 20%,
+            #ffd6e7 0 7%,
+            transparent 8%
+        ),
+        radial-gradient(
+            circle at 85% 25%,
+            #c8f7ff 0 7%,
+            transparent 8%
+        ),
+        radial-gradient(
+            circle at 25% 85%,
+            #fff0b8 0 7%,
+            transparent 8%
+        ),
+        linear-gradient(
+            135deg,
+            #ff8acb,
+            #8f8cff
+        );
+}
+
+
+/* =====================================
+   タイトル
+===================================== */
+
+#titleScreen {
+    position: fixed;
+    inset: 0;
+
+    z-index: 1000;
+
+    display: flex;
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: center;
+
+    background:
+        radial-gradient(
+            circle,
+            #ffffff33 2px,
+            transparent 3px
+        ),
+        linear-gradient(
+            135deg,
+            #ff5cab,
+            #8177ff
+        );
+
+    background-size:
+        30px 30px,
+        auto;
+}
+
+.title-logo {
+    font-size:
+        clamp(65px, 15vw, 130px);
+
+    line-height: 0.82;
+
+    font-weight: 900;
+
+    color: white;
+
+    text-shadow:
+        5px 5px 0 #ffd83d,
+        10px 10px 0 #35104f;
+
+    transform: rotate(-3deg);
+
+    animation:
+        titleBounce
+        1.4s
+        infinite
+        alternate;
+}
+
+@keyframes titleBounce {
+
+    from {
+        transform:
+            rotate(-3deg)
+            translateY(0);
+    }
+
+    to {
+        transform:
+            rotate(-3deg)
+            translateY(-10px);
+    }
+}
+
+.title-sub {
+    margin-top: 30px;
+
+    font-size: 25px;
+
+    font-weight: bold;
+
+    color: white;
+}
+
+.title-help {
+    margin-top: 25px;
+
+    color: white;
+
+    font-weight: bold;
+
+    line-height: 1.7;
+}
+
+
+/* =====================================
+   ボタン
+===================================== */
+
+button {
+    width: 100%;
+
+    border: 4px solid #35104f;
+
+    border-radius: 15px;
+
+    background: #ffd83d;
+
+    color: #35104f;
+
+    font-size: 16px;
+
+    font-weight: bold;
+
+    padding: 12px;
+
+    margin: 6px 0;
+
+    cursor: pointer;
+
+    box-shadow:
+        5px 5px 0 #35104f;
+
+    transition:
+        transform 0.1s,
+        box-shadow 0.1s;
+}
+
+button:hover {
+    transform:
+        translate(-2px, -2px);
+}
+
+button:active {
+    transform:
+        translate(3px, 3px);
+
+    box-shadow:
+        2px 2px 0 #35104f;
+}
+
+#titleStart {
+    width: 270px;
+
+    margin-top: 35px;
+
+    padding: 18px;
+
+    font-size: 25px;
+}
+
+
+/* =====================================
+   メイン
+===================================== */
+
+.game-container {
+    width:
+        min(1100px, 96%);
+
+    margin: auto;
+
+    padding: 20px;
+}
+
+header {
+    background: white;
+
+    border:
+        5px solid #35104f;
+
+    border-radius: 25px;
+
+    padding: 15px;
+
+    margin-bottom: 15px;
+
+    box-shadow:
+        8px 8px 0 #35104f;
+}
+
+.logo {
+    font-size:
+        clamp(35px, 7vw, 65px);
+
+    font-weight: 900;
+
+    color: #ff4fa3;
+
+    text-shadow:
+        3px 3px 0 #ffd83d,
+        6px 6px 0 #35104f;
+}
+
+.subtitle {
+    font-size: 16px;
+
+    font-weight: bold;
+}
+
+
+/* =====================================
+   スコア
+===================================== */
+
+.info {
+    display: flex;
+
+    justify-content: center;
+
+    gap: 10px;
+
+    flex-wrap: wrap;
+
+    margin-bottom: 20px;
+}
+
+.card {
+    min-width: 110px;
+
+    background: white;
+
+    border:
+        4px solid #35104f;
+
+    border-radius: 18px;
+
+    padding:
+        8px 14px;
+
+    box-shadow:
+        4px 4px 0 #35104f;
+
+    transition:
+        transform 0.15s;
+}
+
+.card:hover {
+    transform:
+        translateY(-3px);
+}
+
+.card span {
+    display: block;
+
+    font-size: 11px;
+}
+
+.card strong {
+    display: block;
+
+    font-size: 22px;
+
+    color: #ff4fa3;
+}
+
+
+/* =====================================
+   ゲームエリア
+===================================== */
+
+.game-area {
+    display: grid;
+
+    grid-template-columns:
+        160px
+        300px
+        190px;
+
+    justify-content: center;
+
+    align-items: start;
+
+    gap: 25px;
+}
+
+
+/* =====================================
+   HOLD
+===================================== */
+
+.hold-box {
+    background: white;
+
+    border:
+        5px solid #35104f;
+
+    border-radius: 20px;
+
+    padding: 10px;
+
+    box-shadow:
+        6px 6px 0 #35104f;
+}
+
+.hold-box h2 {
+    margin: 5px;
+}
+
+.hold-box p {
+    margin: 5px;
+
+    font-size: 11px;
+
+    font-weight: bold;
+}
+
+#hold,
+#next {
+    width: 120px;
+
+    height: 120px;
+
+    background: #25113c;
+
+    border-radius: 10px;
+
+    box-shadow:
+        inset 0 0 15px #00000066;
+}
+
+
+/* =====================================
+   NEXT
+===================================== */
+
+.next-box {
+    background: white;
+
+    border:
+        5px solid #35104f;
+
+    border-radius: 20px;
+
+    padding: 10px;
+
+    margin-bottom: 12px;
+
+    box-shadow:
+        6px 6px 0 #35104f;
+}
+
+.next-box h2 {
+    margin: 5px;
+}
+
+
+/* =====================================
+   ゲーム画面
+===================================== */
+
+.board-wrapper {
+    position: relative;
+
+    width: 300px;
+}
+
+#game {
+    display: block;
+
+    width: 300px;
+
+    height: 600px;
+
+    background: #25113c;
+
+    border:
+        7px solid white;
+
+    border-radius: 15px;
+
+    box-shadow:
+        0 0 0 5px #35104f,
+        8px 8px 0 #35104f;
+
+    /*
+       ピクセルをぼかさない
+    */
+
+    image-rendering:
+        pixelated;
+}
+
+#message {
+    min-height: 35px;
+
+    margin-top: 15px;
+
+    font-size: 24px;
+
+    font-weight: 900;
+
+    color: white;
+
+    text-shadow:
+        3px 3px 0 #35104f;
+}
+
+
+/* =====================================
+   右パネル
+===================================== */
+
+.right-panel {
+    width: 190px;
+}
+
+#pauseButton {
+    background: #8ee7ff;
+}
+
+#restartButton {
+    background: #ff82b7;
+}
+
+
+/* =====================================
+   設定
+===================================== */
+
+.settings {
+    margin-top: 12px;
+
+    padding: 12px;
+
+    background: white;
+
+    border:
+        5px solid #35104f;
+
+    border-radius: 20px;
+
+    box-shadow:
+        6px 6px 0 #35104f;
+}
+
+.settings h2 {
+    margin:
+        3px 0 12px;
+
+    font-size: 18px;
+}
+
+.settings label {
+    display: block;
+
+    margin-top: 9px;
+
+    margin-bottom: 4px;
+
+    font-size: 12px;
+
+    font-weight: bold;
+
+    text-align: left;
+}
+
+.settings select {
+    width: 100%;
+
+    padding: 9px;
+
+    border:
+        3px solid #35104f;
+
+    border-radius: 10px;
+
+    background: #fff5fc;
+
+    color: #35104f;
+
+    font-weight: bold;
+
+    font-size: 13px;
+
+    cursor: pointer;
+}
+
+
+/* =====================================
+   スマホ操作
+===================================== */
+
+.controls {
+    display: none;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 8px;
+
+    margin:
+        20px auto;
+
+    max-width: 500px;
+}
+
+.controls button {
+    margin: 0;
+
+    min-height: 58px;
+
+    padding:
+        10px 3px;
+
+    font-size: 22px;
+
+    /*
+       タップしやすくする
+    */
+
+    touch-action: manipulation;
+
+    user-select: none;
+}
+
+
+/* 回転ボタン */
+
+.rotate-button {
+    background: #c77dff;
+}
+
+.rotate-button small {
+    display: block;
+
+    font-size: 10px;
+
+    margin-top: 2px;
+}
+
+
+/* HOLD */
+
+#holdButton {
+    background: #c77dff;
+}
+
+
+/* DROP */
+
+#dropButton {
+    background: #ff9f43;
+}
+
+
+/* =====================================
+   キーボード説明
+===================================== */
+
+.keyboard-help {
+    background: white;
+
+    border:
+        4px solid #35104f;
+
+    border-radius: 18px;
+
+    margin:
+        20px auto;
+
+    padding: 12px;
+
+    max-width: 700px;
+
+    box-shadow:
+        5px 5px 0 #35104f;
+}
+
+.keyboard-help h2 {
+    margin:
+        3px 0 12px;
+}
+
+.key-row {
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 7px;
+
+    margin: 8px 0;
+
+    font-weight: bold;
+}
+
+.key {
+    display: inline-flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    min-width: 38px;
+
+    min-height: 34px;
+
+    padding: 4px 8px;
+
+    background: #fff5fc;
+
+    border:
+        3px solid #35104f;
+
+    border-radius: 8px;
+
+    box-shadow:
+        3px 3px 0 #35104f;
+
+    font-weight: 900;
+}
+
+.keyboard-help p {
+    font-size: 12px;
+
+    margin-top: 12px;
+}
+
+
+/* =====================================
+   説明
+===================================== */
+
+.help {
+    background: white;
+
+    border:
+        4px solid #35104f;
+
+    border-radius: 18px;
+
+    margin:
+        20px auto;
+
+    padding: 8px;
+
+    box-shadow:
+        5px 5px 0 #35104f;
+}
+
+.help p {
+    margin: 5px;
+
+    font-weight: bold;
+}
+
+footer {
+    margin-top: 20px;
+
+    font-weight: bold;
+}
+
+
+/* =====================================
+   タブレット
+===================================== */
+
+@media (max-width: 850px) {
+
+    .game-area {
+        grid-template-columns:
+            150px
+            300px;
+
+        gap: 15px;
+    }
+
+    .board-wrapper {
+        grid-column: 2;
+
+        grid-row: 1 / 3;
+    }
+
+    .hold-box {
+        grid-column: 1;
+
+        grid-row: 1;
+    }
+
+    .right-panel {
+        grid-column: 1;
+
+        grid-row: 2;
+
+        width: 150px;
+    }
+
+    .settings {
+        width: 150px;
+    }
+
+    .controls {
+        display: grid;
+    }
+}
+
+
+/* =====================================
+   スマホ
+===================================== */
+
+@media (max-width: 600px) {
+
+    .game-container {
+        padding: 10px;
+    }
+
+    .game-area {
+        display: flex;
+
+        flex-direction: column;
+
+        align-items: center;
+    }
+
+    .board-wrapper {
+        order: 1;
+    }
+
+    .hold-box {
+        order: 2;
+
+        width: 300px;
+    }
+
+    .right-panel {
+        order: 3;
+
+        width: 300px;
+    }
+
+    .settings {
+        width: 300px;
+    }
+
+    .controls {
+        display: grid;
+    }
+
+    .card {
+        min-width: 95px;
+    }
+
+    .title-logo {
+        font-size: 75px;
+    }
+
+    .keyboard-help {
+        width: 95%;
+    }
+}
+
+
+/* =====================================
+   小さいスマホ
+===================================== */
+
+@media (max-width: 350px) {
+
+    #game {
+        width: 270px;
+
+        height: 540px;
+    }
+
+    .board-wrapper {
+        width: 270px;
+    }
+
+    .game-container {
+        width: 100%;
+    }
+
+    .controls button {
+        font-size: 18px;
+
+        min-height: 52px;
+    }
+
+    .key-row {
+        font-size: 11px;
+    }
+}
